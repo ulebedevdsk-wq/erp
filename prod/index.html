@@ -162,6 +162,14 @@ h1 { font-size:clamp(28px,6vw,42px); line-height:1.05; text-transform:uppercase;
 }
 </style>
 <style>
+.warn { margin:0 0 12px; padding:11px 14px 11px 44px; position:relative;
+  background:var(--red-bg); border:1px solid var(--red-line); border-left:5px solid var(--red-line);
+  border-radius:4px; color:var(--red); font-size:16px; line-height:1.4; }
+.warn::before { content:"!"; position:absolute; left:15px; top:9px; width:20px; height:20px;
+  display:grid; place-items:center; border-radius:50%; background:var(--red-line); color:#fff;
+  font-family:"Oswald",sans-serif; font-weight:600; font-size:14px; }
+.warn b { font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+@media print { .warn { background:#fff; color:#000; border-color:#000; } .warn::before { background:#000; } }
 .ask { margin-top:34px; border:2px solid var(--navy); border-radius:4px; background:var(--surface);
   box-shadow:var(--shadow); padding:22px; }
 .ask h2 { font-size:clamp(20px,4vw,26px); text-transform:uppercase; }
@@ -212,8 +220,10 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="eyebrow">цех</p>
 <h2>Мастер участка</h2>
 <p class="lead">Отвечает за то, чтобы всё, что участок сделал за смену, было оформлено в системе до конца этой смены.</p>
+<p class="basis">Уведомление от 16.09.2026: контроль после каждой смены</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>До конца смены проверить в киоске: все выполненные задания участка оформлены.</li>
 <li>Оформить выпуск всех межоперационных полуфабрикатов, а не только готовой детали.</li>
@@ -295,6 +305,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="lead">Оформляет в киоске то, что реально сделал. Ошибка оператора — самая частая причина расхождений между системой и фактом.</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>Оформлять в киоске каждое выполненное задание до конца смены, не копить на потом.</li>
 <li>Оформлять и межоперационные полуфабрикаты, а не только готовую деталь.</li>
@@ -333,6 +344,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="lead">Держит задания. Без задания цех физически не может оформить выпуск — и продукция повисает между фактом и системой.</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>В начале смены открыть регистр «ПиК задания к расчёту» и проверить, что все задания смены рассчитались.</li>
 <li>Нерассчитавшиеся задания пересчитать до начала смены.</li>
@@ -384,6 +396,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="lead">Отвечает за то, что числится на его местах хранения. Всё, что уехало или пришло, должно быть в системе в ту же смену.</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>Каждая выдача ТМЦ отражена в системе в свою смену.</li>
 <li>Проверять движение ТМЦ по своим местам хранения каждую смену.</li>
@@ -442,6 +455,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="lead">Закрывает смену по складу. Незавершённая операция отбора или размещения останавливает отгрузку следующей смене.</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>Каждую смену проверять, что все операции отбора и размещения завершены.</li>
 <li>Контролировать работу своих сотрудников.</li>
@@ -483,8 +497,10 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="eyebrow">цех · МОЛ</p>
 <h2>Начальник цеха</h2>
 <p class="lead">Отвечает за движение ТМЦ по цеху. Забрали и не оформили — материал исчезает из системы, а выпуск потом нечем обеспечить.</p>
+<p class="basis">Уведомление от 16.09.2026: контроль после каждой смены</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>Каждое перемещение ТМЦ под выпуск отражено в системе в свою смену.</li>
 <li>Проверить, что проведены все перемещения ТМЦ между цехами. Исключение — ТМЦ, направляемые на склад заготовок.</li>
@@ -538,6 +554,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="lead">Держит НСИ и ресурсные спецификации. Изменение действующей РС задним числом ломает обеспечение уже выпущенных заданий.</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>Не менять действующую РС, если по ней уже был выпуск. Изменения вносить только новой версией.</li>
 <li>По обращению планового отдела проверять НСИ и ресурсную спецификацию по детали.</li>
@@ -568,6 +585,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <p class="lead">Следит, чтобы финансовые документы дошли до оперативного учёта. Иначе отгрузка закрывается вводом остатков, и склад расходится с фактом.</p>
 </header>
 <div class="block block-shift">
+<p class="warn"><b>Внимание!</b> Сначала пройдите этот блок — большинство проблем возникает из-за пропущенного шага смены и закрывается на месте, без заявки в ИТ.</p>
 <h3>Каждую смену</h3><ul class="checklist">
 <li>Контролировать, что каждый проведённый финансовый документ отражён в оперативном учёте.</li>
 <li>При закрытии месяца сверять финансовые документы с оперучётом и отрабатывать расхождения.</li>
