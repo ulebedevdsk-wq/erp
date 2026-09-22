@@ -84,6 +84,9 @@ h1 { font-size:clamp(28px,6vw,42px); line-height:1.05; text-transform:uppercase;
 .tab .tab-sub { font-size:12px; color:var(--muted); letter-spacing:.04em; }
 .tab.is-on { background:var(--navy); border-color:var(--navy); border-left-color:var(--amber-line); }
 .tab.is-on .tab-name, .tab.is-on .tab-sub { color:#fff; }
+.tab-go { text-decoration:none; border-left-color:var(--amber-line); }
+.tab-go .tab-name { color:var(--navy); }
+.tab-go:hover { background:var(--navy-soft); border-color:var(--navy); border-left-color:var(--amber-line); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .tab.is-on { background:var(--navy-soft); border-color:var(--navy); }
   :root:not([data-theme="light"]) .tab.is-on .tab-name { color:var(--navy); }
@@ -213,6 +216,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
 <button class="tab" id="tab-tech" data-role="tech" type="button" aria-pressed="false"><span class="tab-name">Технолог</span><span class="tab-sub">техслужба</span></button>
 <button class="tab" id="tab-buh" data-role="buh" type="button" aria-pressed="false"><span class="tab-name">Бухгалтерия</span><span class="tab-sub">финансы</span></button>
 <button class="tab" id="tab-it" data-role="it" type="button" aria-pressed="false"><span class="tab-name">ИТ — поддержка 1С</span><span class="tab-sub">ИТ</span></button>
+<a class="tab tab-go" id="tab-zag" href="form/?t=zag"><span class="tab-name">Заказать заготовку</span><span class="tab-sub">не попала в заказ ERP</span></a>
   </div>
 
 <section class="role" id="r-master">
@@ -717,7 +721,7 @@ button.btn { font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.06
   }
   tabs.addEventListener('click', function (ev) {
     var b = ev.target.closest('.tab');
-    if (!b) return;
+    if (!b || !b.dataset.role) return;
     show(b.dataset.role);
     document.querySelector('.role:not([hidden])').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
