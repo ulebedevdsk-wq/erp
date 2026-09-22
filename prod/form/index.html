@@ -846,6 +846,22 @@
     if(show) fl.scrollIntoView({behavior:'smooth', block:'start'});
   });
   $('printBtn').addEventListener('click', function(){ window.print(); });
+
+  // --- Прямая ссылка на тип заявки: form/?t=zag (кнопка в памятке) ---
+  (function(){
+    var TYPES = { zag: 'Заказать заготовку не попавшую в заказ' };
+    var key = (location.search.match(/[?&]t=([^&#]+)/) || [])[1];
+    if(!key) return;
+    var v = TYPES[decodeURIComponent(key).toLowerCase()];
+    if(!v) return;
+    var r = document.querySelector('input[name="type"][value="' + v + '"]');
+    if(!r) return;
+    r.checked = true;
+    var g = $('types');
+    g.querySelectorAll('label').forEach(function(l){ l.classList.toggle('checked', l.querySelector('input').checked); });
+    applyType();
+    setTimeout(function(){ $('fields').scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  })();
 })();
 </script>
 
