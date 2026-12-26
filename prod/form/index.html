@@ -146,7 +146,7 @@
   </div>
   <div class="stripe no-print"><i></i><i></i><i></i></div>
 
-  <p class="lead no-print">Выберите, с чем проблема, — форма покажет только нужные поля.
+  <p class="lead no-print" id="formHint">Выберите, с чем проблема, — форма покажет только нужные поля.
   Заявка сразу попадает в штаб и в реестр; чем точнее артикул и участок, тем быстрее решим.</p>
 
   <p class="lead no-print" style="margin-top:-6px">Многое решается на месте, без заявки:
@@ -703,11 +703,13 @@
     $('preview').style.display='none';
     hideFlash();
     $('doneNum').textContent = 'Номер заявки ' + num + ' — назовите его при обращении.';
+    $('formHint').hidden = true;
     document.querySelector('.card').hidden = true;
     var dn = $('done'); dn.classList.add('show'); dn.scrollIntoView({behavior:'smooth', block:'start'});
   }
   $('newReq').addEventListener('click', function(){
     $('done').classList.remove('show');
+    $('formHint').hidden = false;
     document.querySelector('.card').hidden = false;
     $('types').scrollIntoView({behavior:'smooth', block:'start'});
   });
